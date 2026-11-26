@@ -810,6 +810,212 @@ h2 em {
   line-height: 1.55;
 }
 
+.credentials-section {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.credentials-section h2 {
+  color: var(--paper);
+}
+
+.credentials-section h2 em {
+  color: var(--lime);
+}
+
+.credentials-section .section-kicker {
+  color: var(--lime);
+}
+
+.credentials-section .section-heading-side p {
+  color: var(--paper-muted);
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 72px;
+}
+
+.credential-card {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  min-height: 220px;
+  border: 1px solid var(--line);
+  background: #1a211d;
+}
+
+.credential-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 20px;
+  background: var(--paper);
+}
+
+.credential-badge img {
+  display: block;
+  width: 100%;
+  max-height: 174px;
+  object-fit: cover;
+}
+
+.credential-anthropic .credential-badge img,
+.credential-openai .credential-badge img {
+  max-height: 155px;
+  object-fit: contain;
+}
+
+.credential-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 23px 22px 20px;
+}
+
+.credential-meta,
+.credential-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--lime);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.credential-meta span:last-child {
+  color: var(--paper-muted);
+  text-align: right;
+}
+
+.credential-copy h3 {
+  max-width: 260px;
+  margin: 32px 0 10px;
+  color: var(--paper);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.credential-copy > p {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 12px;
+}
+
+.credential-foot {
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--paper-muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.credential-foot a,
+.credential-badge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recommendations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 94px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.recommendations-heading .section-kicker {
+  margin: 0;
+}
+
+.recommendations-heading > span {
+  color: var(--paper-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.recommendation-card {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: #1a211d;
+}
+
+.quote-mark {
+  color: var(--lime);
+  font-size: 48px;
+  line-height: 0.6;
+}
+
+.recommendation-card blockquote {
+  margin: 24px 0 28px;
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.recommendation-byline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.recommendation-byline strong,
+.recommendation-byline span {
+  display: block;
+}
+
+.recommendation-byline strong {
+  color: var(--paper);
+  font-size: 11px;
+}
+
+.recommendation-byline span {
+  margin-top: 5px;
+  color: var(--paper-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.recommendation-byline a {
+  color: var(--lime);
+  font-size: 20px;
+}
+
 .journey-section {
   background: var(--paper);
   color: var(--ink);
@@ -1811,6 +2017,14 @@ h2 em {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .credentials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+
   .expertise-card:nth-child(2) {
     border-right: 0;
   }
@@ -1975,6 +2189,28 @@ h2 em {
 
   .expertise-grid {
     margin-top: 50px;
+  }
+
+  .credentials-grid {
+    margin-top: 50px;
+  }
+
+  .credential-card {
+    grid-template-columns: 125px 1fr;
+  }
+
+  .credential-badge {
+    min-height: 200px;
+    padding: 14px;
+  }
+
+  .credential-copy h3 {
+    margin-top: 24px;
+    font-size: 20px;
+  }
+
+  .recommendations-heading {
+    margin-top: 72px;
   }
 
   .expertise-card {

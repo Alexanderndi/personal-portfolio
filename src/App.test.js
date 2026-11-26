@@ -8,6 +8,9 @@ test('renders the senior engineering portfolio', () => {
   expect(screen.getByText(/Basketball Africa League digital experiences/i)).toBeInTheDocument();
   expect(screen.getByText(/founder-built digital front door/i)).toBeInTheDocument();
   expect(screen.getAllByText(/Download PDF/i).length).toBeGreaterThan(0);
+  expect(screen.getByText(/Claude Certified Developer - Foundations/i)).toBeInTheDocument();
+  expect(screen.getByText(/Kubernetes and Cloud Native Associate/i)).toBeInTheDocument();
+  expect(screen.getByText(/Jhony Alexis Pineda Guzman/i)).toBeInTheDocument();
   expect(screen.getByText(/Bring the hard problem/i)).toBeInTheDocument();
 });
 

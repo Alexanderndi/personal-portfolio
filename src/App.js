@@ -3,6 +3,7 @@ import "./App.css";
 import { ProjectVisual } from "./components/ProjectVisual";
 import WorkPage from "./WorkPage";
 import logo from "./assets/img/ndifreke-logo.png";
+import { certifications, recommendations } from "./credentials";
 
 const impactStats = [
   { value: "09+", label: "years building software" },
@@ -151,6 +152,7 @@ function HomePage() {
           <nav className={`site-nav ${menuOpen ? "is-open" : ""}`} id="main-nav">
             <a href="/work" onClick={closeMenu}>Selected work</a>
             <a href="#expertise" onClick={closeMenu}>Expertise</a>
+            <a href="#credentials" onClick={closeMenu}>Credentials</a>
             <a href="#journey" onClick={closeMenu}>Journey</a>
             <a href="/resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>Resume</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <Arrow /></a>
@@ -278,10 +280,60 @@ function HomePage() {
           </div>
         </section>
 
+        <section className="section credentials-section" id="credentials">
+          <div className="container">
+            <div className="section-heading section-heading-split">
+              <div>
+                <p className="section-kicker">04 / credentials + signal</p>
+                <h2>Proof of depth.<br /><em>Proof of how I work.</em></h2>
+              </div>
+              <div className="section-heading-side">
+                <p>Certifications show the technical range. Recommendations show the standard I bring to the room.</p>
+              </div>
+            </div>
+
+            <div className="credentials-grid">
+              {certifications.map((credential) => (
+                <article className={`credential-card ${credential.className}`} key={credential.name}>
+                  <div className="credential-badge">
+                    <img src={credential.badge} alt={`${credential.name} badge`} />
+                  </div>
+                  <div className="credential-copy">
+                    <div className="credential-meta"><span>{credential.issuer}</span><span>{credential.date}</span></div>
+                    <h3>{credential.name}</h3>
+                    <p>{credential.expiry}</p>
+                    <div className="credential-foot">
+                      <span>{credential.credentialId}</span>
+                      {credential.certificate ? <a href={credential.certificate} target="_blank" rel="noreferrer">View certificate <Arrow /></a> : <span className="credential-badge-label">Badge</span>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="recommendations-heading" id="recommendations">
+              <p className="section-kicker">Peer notes</p>
+              <span>Recommendations / 03</span>
+            </div>
+            <div className="recommendations-grid">
+              {recommendations.map((recommendation) => (
+                <article className="recommendation-card" key={recommendation.name}>
+                  <span className="quote-mark">“</span>
+                  <blockquote>{recommendation.quote}</blockquote>
+                  <div className="recommendation-byline">
+                    <div><strong>{recommendation.name}</strong><span>{recommendation.role}</span></div>
+                    <a href={recommendation.href} target="_blank" rel="noreferrer" aria-label={`View ${recommendation.name} on LinkedIn`}><Arrow /></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section journey-section" id="journey">
           <div className="container journey-grid">
             <div className="journey-intro">
-              <p className="section-kicker">04 / the journey</p>
+              <p className="section-kicker">05 / the journey</p>
               <h2>Senior by title.<br /><em>Useful by default.</em></h2>
               <p>A career across product teams, backend systems, digital platforms, and engineering leadership — always close to the problem and the people solving it.</p>
               <a className="text-link" href="https://www.linkedin.com/in/ndifrekeeduo" target="_blank" rel="noreferrer">View LinkedIn <Arrow /></a>
@@ -305,7 +357,7 @@ function HomePage() {
         <section className="contact-section" id="contact">
           <div className="container contact-card">
             <div>
-              <p className="section-kicker">05 / make contact</p>
+              <p className="section-kicker">06 / make contact</p>
               <h2>Bring the hard problem.</h2>
               <p className="contact-copy">If you are building something ambitious, untangling a system, or growing an engineering team, I’d like to hear what you are working on.</p>
             </div>

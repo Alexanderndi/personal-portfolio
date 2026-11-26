@@ -80,6 +80,7 @@ function WorkPage() {
           </a>
           <nav className="site-nav work-page-nav">
             <a href="/#expertise">Expertise</a>
+            <a href="/#credentials">Credentials</a>
             <a href="/#journey">Journey</a>
             <a href="/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
             <a className="nav-cta" href="/">Back to home <Arrow /></a>
