@@ -9,7 +9,13 @@ Built using:
 - CSS framework: React-bootstrap
 - CSS animations library: Animate.css
 
-In the /personal-portfolio, you can run:
+Use Node.js 20.19+ on the 20.x line or Node.js 22.12+ and run `npm ci` from the project root.
+
+The `react-scripts` overrides pin `domutils` to a patched release for
+[CVE-2026-145165](https://github.com/advisories/GHSA-42h4-gpjh-8xhf).
+RenderKid needs a compatible selector and parser because `domutils` 4 removed
+the `isTag` export. The SVG optimizers supply their own selector adapters.
+Recheck these overrides when upgrading the build tools with `npm ls domutils`.
 
 ### `npm start`
 
